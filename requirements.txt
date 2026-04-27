@@ -1,0 +1,26 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# DrowseGuard — Raspberry Pi 5 Edge Dependencies
+# Install with: pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Computer Vision
+opencv-python-headless>=4.9.0.80    # headless (no Qt GUI) for Pi
+mediapipe>=0.10.11                   # Face detection + FaceMesh
+
+# TFLite Runtime (lighter than full TensorFlow)
+tensorflow>=2.14.0              # ARM-optimised binary for Pi
+
+# Firebase
+firebase-admin>=6.5.0
+
+# GPIO (Raspberry Pi only)
+# RPi.GPIO>=0.7.1                     # Comment out if not on Pi
+
+# Utilities
+numpy>=1.26.4
+scikit-learn>=1.4.2                 # Scaler for inference normalisation
+joblib>=1.4.2
+python-dotenv>=1.0.1                # Load .env config overrides
+
+# Logging / monitoring
+psutil>=5.9.8                       # CPU/memory stats logging

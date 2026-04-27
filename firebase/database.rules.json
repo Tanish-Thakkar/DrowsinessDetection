@@ -1,0 +1,47 @@
+# Firebase Realtime Database — Security Rules
+# Allow read/write only for authenticated users.
+# Replace "your-project-uid" with actual service account UID for production.
+
+{
+  "rules": {
+    "drivers": {
+      "$driver_id": {
+        // Only the authenticated driver or an admin can read/write their own data
+        ".read":  "auth != null && (auth.uid === $driver_id || auth.token.admin === true)",
+        ".write": "auth != null && (auth.uid === $driver_id || auth.token.admin === true)",
+
+        "profile": {
+          ".validate": "newData.hasChildren(['name', 'vehicle'])"
+        },
+
+        "sessions": {
+          "$session_id": {
+            "meta": {
+              ".validate": "newData.hasChildren(['driver_id', 'start_time', 'status'])"
+            },
+            "snapshots": {
+              "$snapshot_id": {
+                ".validate": "newData.hasChildren(['timestamp', 'features', 'model_output', 'alert_level'])"
+              }
+            },
+            "alerts": {
+              "$alert_id": {
+                ".validate": "newData.hasChildren(['level', 'score', 'timestamp'])"
+              }
+            }
+          }
+        }
+      }
+    },
+    // Admin-only: aggregated analytics (written by Cloud Functions)
+    "analytics": {
+      ".read":  "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true"
+    },
+    // Public deny-all fallback
+    "$other": {
+      ".read":  false,
+      ".write": false
+    }
+  }
+}

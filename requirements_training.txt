@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# DrowseGuard — Model Training Dependencies (PC / Cloud)
+# Install with: pip install -r requirements_training.txt
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Deep Learning
+tensorflow>=2.16.1                  # Full TF for training + TFLite export
+keras>=3.3.3
+
+# Data Science
+numpy>=1.26.4
+pandas>=2.2.2
+scikit-learn>=1.4.2
+joblib>=1.4.2
+
+# Visualisation
+matplotlib>=3.8.4
+seaborn>=0.13.2
+
+# Experiment tracking (optional — remove if not using MLflow)
+# mlflow>=2.13.1
+
+# Utilities
+tqdm>=4.66.4
+python-dotenv>=1.0.1
